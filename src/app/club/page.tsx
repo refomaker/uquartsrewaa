@@ -20,8 +20,8 @@ export default function ClubPage() {
           <Image
             src={dark ? '/logos/club-ar-title-white.png' : '/logos/club-ar-title-light.png'}
             alt={ar ? 'شعار نادي التصاميم والفنون' : 'Designs & Arts Club logo'}
-            width={2172}
-            height={724}
+            width={2619}
+            height={573}
             className="club-title-logo"
           />
         </h1>
