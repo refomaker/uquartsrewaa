@@ -1,4 +1,62 @@
-import { notFound } from 'next/navigation'; import { getArtwork, getPublishedArtworks } from '@/lib/data'; import { ArtworkDetail } from '@/components/ArtworkDetail'; import { shareMetadata } from '@/lib/site-metadata';
+import { notFound } from 'next/navigation';
+import { ArtworkDetail } from '@/components/ArtworkDetail';
+import { getArtwork, getPublishedArtworks } from '@/lib/data';
+import { shareMetadata } from '@/lib/site-metadata';
+
 export const dynamic = 'force-dynamic';
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) { const { id } = await params; const a = await getArtwork(id); if (!a) return { title: 'العمل غير متاح · Artwork unavailable' }; const origin = process.env.PRODUCTION_SITE_URL; const title = `${a.title_ar} · ${a.title_en}`; return { title, description: a.description_en, ...shareMetadata(`${title} | معرض رواء`, a.description_en, { type: 'article', image: { url: a.image_url, alt: `${a.title_ar} — ${a.artist_ar} | ${a.title_en} — ${a.artist_en}` } }), alternates: origin ? { canonical: `${origin.replace(/\/$/, '')}/rewaa/art/${a.id}` } : {} } }
-export default async function ArtworkPage({ params }: { params: Promise<{ id: string }> }) { const { id } = await params; const a = await getArtwork(id); if (!a) notFound(); const candidates = (await getPublishedArtworks()).filter(x => x.id !== id); const sameTrack = a.track ? candidates.filter(x => x.track === a.track) : []; const related = [...sameTrack, ...candidates.filter(x => !sameTrack.some(match => match.id === x.id))].slice(0, 3); return <ArtworkDetail artwork={a} related={related} /> }
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const artwork = await getArtwork(id);
+
+  if (!artwork) {
+    return { title: 'العمل غير متاح · Artwork unavailable' };
+  }
+
+  const origin = process.env.PRODUCTION_SITE_URL;
+  const title = artwork.title_en
+    ? `${artwork.title_ar} · ${artwork.title_en}`
+    : artwork.title_ar;
+  const description = artwork.description_en || artwork.description_ar;
+  const imageAlt = [artwork.title_ar, artwork.artist_ar].filter(Boolean).join(' — ');
+
+  return {
+    title,
+    description,
+    ...shareMetadata(`${title} | معرض رواء`, description, {
+      type: 'article',
+      image: { url: artwork.image_url, alt: imageAlt },
+    }),
+    alternates: origin
+      ? { canonical: `${origin.replace(/\/$/, '')}/rewaa/art/${artwork.id}` }
+      : {},
+  };
+}
+
+export default async function ArtworkPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const artwork = await getArtwork(id);
+
+  if (!artwork) {
+    notFound();
+  }
+
+  const orderedArtworks = (await getPublishedArtworks()).sort((left, right) =>
+    left.title_ar.localeCompare(right.title_ar, 'ar'),
+  );
+  const artworkIndex = orderedArtworks.findIndex((item) => item.id === artwork.id);
+  const previous = artworkIndex > 0 ? orderedArtworks[artworkIndex - 1] : undefined;
+  const next = artworkIndex >= 0 && artworkIndex < orderedArtworks.length - 1
+    ? orderedArtworks[artworkIndex + 1]
+    : undefined;
+  const candidates = orderedArtworks.filter((item) => item.id !== id);
+  const sameTrack = artwork.track
+    ? candidates.filter((item) => item.track === artwork.track)
+    : [];
+  const related = [
+    ...sameTrack,
+    ...candidates.filter((item) => !sameTrack.some((match) => match.id === item.id)),
+  ].slice(0, 3);
+
+  return <ArtworkDetail artwork={artwork} related={related} previous={previous} next={next} />;
+}

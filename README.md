@@ -1,12 +1,12 @@
 # Rewaa | رواء — UQU Arts archive
 
-A bilingual art archive and exhibition site for Rewaa, organized by the Designs & Arts Club at Umm Al-Qura University. The club is the organizer; Rewaa is the exhibition identity. The current nine sample cards (`DEMO-0001` through `DEMO-0009`) are clearly labeled demonstrations, not student submissions. The site displays Umm Al-Qura University and Designs & Arts Club logo assets; formal approval to use the University logo has been obtained. Demo records use `DEMO-*` IDs so they cannot be mistaken for, or collide with, real sequence-generated `RW-*` IDs.
+A bilingual art archive and exhibition site for Rewaa, organized by the Designs & Arts Club at Umm Al-Qura University. The club is the organizer; Rewaa is the exhibition identity. The local fallback collection contains 11 paintings from the provided portfolio PDF, with cropped local artwork images in `public/artworks/rewaa-collection/` and IDs `RWA-001` through `RWA-011`, ordered alphabetically by Arabic title. The artist credit is عبدالعزيز مبروك فيصل البركاتي (Abdulaziz Mabrouk Faisal Al-Barakati); English titles and briefs are translated from the supplied artist descriptions. Years and media remain empty where the source does not provide them. The site displays Umm Al-Qura University and Designs & Arts Club logo assets; formal approval to use the University logo has been obtained.
 
 ## Local preview
 
 1. Install Node.js 20+ and pnpm.
 2. Run `pnpm install` and `pnpm dev`, then open http://localhost:3000.
-3. Without Supabase credentials, the public site uses nine labeled demonstration records across three exhibition tracks. Admin features and persistent storage require Supabase setup.
+3. Without Supabase credentials, the public site uses the 11 local portfolio records across the existing exhibition tracks. Admin features and persistent storage require Supabase setup.
 
 ## Supabase setup
 
@@ -21,7 +21,7 @@ The migration creates a sequence-backed ID allocator. New IDs are permanent, uni
 
 ## Content and URLs
 
-Artwork pages use `/rewaa/art/RW-0042` routes. The former `/art/[id]` route redirects while preserving artwork IDs and query parameters. The Rewaa story is at `/rewaa`; `/about` redirects there, and the club page remains at `/club`. Add/edit/publish, image uploads (JPG/PNG/WebP up to 10 MB), archive status, preview, and CSV export live in `/admin`. Archive is a status change; records are not deleted. CSV export is unavailable until `PRODUCTION_SITE_URL` is set to the chosen canonical domain. This setting is configuration only; it does not prove the domain or DNS is live. Verify deployment and DNS before printing QR codes. Unavailable and invalid artwork IDs get a useful 404 page.
+Artwork pages use `/rewaa/art/RWA-001` routes for the local portfolio records; existing database records may continue to use `/rewaa/art/RW-0042`. The former `/art/[id]` route redirects while preserving artwork IDs and query parameters. The Rewaa story is at `/rewaa`; `/about` redirects there, and the club page remains at `/club`. Add/edit/publish, image uploads (JPG/PNG/WebP up to 10 MB), archive status, preview, and CSV export live in `/admin`. Archive is a status change; records are not deleted. CSV export is unavailable until `PRODUCTION_SITE_URL` is set to the chosen canonical domain. This setting is configuration only; it does not prove the domain or DNS is live. Verify deployment and DNS before printing QR codes. Unavailable and invalid artwork IDs get a useful 404 page.
 
 The public UI includes Arabic/English controls, RTL/LTR switching, responsive styling, keyword search, exhibition-track filtering, and light/dark theme. Individual artwork pages and About pages follow the selected language and display the other language as secondary content.
 

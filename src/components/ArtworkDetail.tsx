@@ -5,15 +5,6 @@ import Link from 'next/link';
 import type { Artwork } from '@/lib/types';
 import { useSitePreferences } from '@/components/ThemeProvider';
 
-const categoryLabelsAr: Record<string, string> = {
-  Painting: 'رسم',
-  'Mixed media': 'وسائط متعددة',
-  Photography: 'تصوير فوتوغرافي',
-  Illustration: 'رسم توضيحي',
-  Drawing: 'رسم',
-  'Textile art': 'فن النسيج',
-};
-
 const mediumLabelsAr: Record<string, string> = {
   'Oil on canvas': 'ألوان زيتية على قماش',
   'Acrylic and collage': 'أكريليك وكولاج',
@@ -25,14 +16,31 @@ const mediumLabelsAr: Record<string, string> = {
   'Woven fibers': 'ألياف منسوجة',
 };
 
-export function ArtworkDetail({ artwork: a, related }: { artwork: Artwork; related: Artwork[] }) {
+export function ArtworkDetail({
+  artwork: a,
+  related,
+  previous,
+  next,
+}: {
+  artwork: Artwork;
+  related: Artwork[];
+  previous?: Artwork;
+  next?: Artwork;
+}) {
   const { lang, theme } = useSitePreferences();
   const ar = lang === 'ar';
   const secondaryLang = ar ? 'en' : 'ar';
-  const category = ar ? categoryLabelsAr[a.category] ?? a.category : a.category;
-  const categoryLang = ar && categoryLabelsAr[a.category] ? 'ar' : 'en';
   const medium = ar ? mediumLabelsAr[a.medium] ?? a.medium : a.medium;
   const mediumLang = ar && mediumLabelsAr[a.medium] ? 'ar' : 'en';
+  const primaryTitle = ar ? a.title_ar : a.title_en || a.title_ar;
+  const primaryTitleLang = ar || !a.title_en ? 'ar' : 'en';
+  const secondaryTitle = ar ? a.title_en : '';
+  const primaryDescription = ar ? a.description_ar : a.description_en || a.description_ar;
+  const primaryDescriptionLang = ar || !a.description_en ? 'ar' : 'en';
+  const secondaryDescription = ar ? a.description_en : '';
+  const primaryArtist = ar ? a.artist_ar : a.artist_en || a.artist_ar;
+  const primaryArtistLang = ar || !a.artist_en ? 'ar' : 'en';
+  const secondaryArtist = ar ? a.artist_en : '';
 
   return (
     <main className={`site ${theme}`} dir={ar ? 'rtl' : 'ltr'} lang={lang}>
@@ -40,41 +48,102 @@ export function ArtworkDetail({ artwork: a, related }: { artwork: Artwork; relat
         <div className="detail-image">
           <Image
             src={a.image_url}
-            alt={ar ? `صورة العمل الفني: ${a.title_ar}` : `Artwork: ${a.title_en}`}
-            fill
+            alt={ar ? `صورة العمل الفني: ${a.title_ar}` : `Artwork: ${a.title_en || a.title_ar}`}
+            width={a.image_width ?? 1200}
+            height={a.image_height ?? 900}
             priority
             sizes="(max-width: 800px) 100vw, 70vw"
           />
         </div>
         <div className="detail-info">
-          <span className="eyebrow"><span lang="en" dir="ltr">{a.id}</span> · <span lang={categoryLang} dir={categoryLang === 'ar' ? 'rtl' : 'ltr'}>{category}</span></span>
-          <h1 lang={lang} dir={ar ? 'rtl' : 'ltr'}>{ar ? a.title_ar : a.title_en}</h1>
-          <p className="detail-en" lang={secondaryLang} dir={ar ? 'ltr' : 'rtl'}>
-            {ar ? a.title_en : a.title_ar}
-          </p>
-          <p className="detail-artist">
-            <span lang={lang} dir={ar ? 'rtl' : 'ltr'}>{ar ? a.artist_ar : a.artist_en}</span>
-            <span aria-hidden="true">·</span>
-            <span className="detail-secondary" lang={secondaryLang} dir={ar ? 'ltr' : 'rtl'}>
-              {ar ? a.artist_en : a.artist_ar}
-            </span>
-          </p>
-          <div className="detail-description">
-            <p lang={lang} dir={ar ? 'rtl' : 'ltr'}>{ar ? a.description_ar : a.description_en}</p>
-            <p className="detail-secondary" lang={secondaryLang} dir={ar ? 'ltr' : 'rtl'}>
-              {ar ? a.description_en : a.description_ar}
+          <span className="eyebrow" lang="en" dir="ltr">{a.id}</span>
+          <h1 lang={primaryTitleLang} dir={primaryTitleLang === 'ar' ? 'rtl' : 'ltr'}>
+            {primaryTitle}
+          </h1>
+          {secondaryTitle && (
+            <p className="detail-en" lang={secondaryLang} dir={ar ? 'ltr' : 'rtl'}>
+              {secondaryTitle}
             </p>
+          )}
+          {primaryArtist && (
+            <p className="detail-artist">
+              <span lang={primaryArtistLang} dir={primaryArtistLang === 'ar' ? 'rtl' : 'ltr'}>
+                {primaryArtist}
+              </span>
+              {secondaryArtist && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="detail-secondary" lang={secondaryLang} dir={ar ? 'ltr' : 'rtl'}>
+                    {secondaryArtist}
+                  </span>
+                </>
+              )}
+            </p>
+          )}
+          <div className="detail-description">
+            {primaryDescription && (
+              <p lang={primaryDescriptionLang} dir={primaryDescriptionLang === 'ar' ? 'rtl' : 'ltr'}>
+                {primaryDescription}
+              </p>
+            )}
+            {secondaryDescription && (
+              <p className="detail-secondary" lang={secondaryLang} dir={ar ? 'ltr' : 'rtl'}>
+                {secondaryDescription}
+              </p>
+            )}
           </div>
           <dl className="facts">
-            <div>
-              <dt>{ar ? 'الخامة' : 'Medium'}</dt>
-              <dd lang={mediumLang} dir={mediumLang === 'ar' ? 'rtl' : 'ltr'}>{medium}</dd>
-            </div>
+            {medium && (
+              <div>
+                <dt>{ar ? 'الخامة' : 'Medium'}</dt>
+                <dd lang={mediumLang} dir={mediumLang === 'ar' ? 'rtl' : 'ltr'}>{medium}</dd>
+              </div>
+            )}
             {a.year && <div><dt>{ar ? 'السنة' : 'Year'}</dt><dd>{a.year}</dd></div>}
             {a.dimensions && <div><dt>{ar ? 'الأبعاد' : 'Dimensions'}</dt><dd lang="en" dir="ltr">{a.dimensions}</dd></div>}
           </dl>
         </div>
       </article>
+      {(previous || next) && (
+        <nav
+          className="artwork-navigation"
+          dir={ar ? 'rtl' : 'ltr'}
+          aria-label={ar ? 'التنقل بين الأعمال الفنية' : 'Navigate between artworks'}
+        >
+          {previous ? (
+            <Link
+              className="artwork-nav-link artwork-nav-link--previous"
+              href={`/rewaa/art/${previous.id}`}
+              aria-label={ar ? `العمل السابق: ${previous.title_ar}` : `Previous artwork: ${previous.title_en || previous.title_ar}`}
+            >
+              <span className="artwork-nav-label">{ar ? 'العمل السابق' : 'Previous artwork'}</span>
+              <strong lang={ar ? 'ar' : 'en'} dir={ar ? 'rtl' : 'ltr'}>
+                {ar ? previous.title_ar : previous.title_en || previous.title_ar}
+              </strong>
+              <span className="artwork-nav-id" lang="en" dir="ltr">{previous.id}</span>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </Link>
+          ) : <span aria-hidden="true" />}
+          {next ? (
+            <Link
+              className="artwork-nav-link artwork-nav-link--next"
+              href={`/rewaa/art/${next.id}`}
+              aria-label={ar ? `العمل التالي: ${next.title_ar}` : `Next artwork: ${next.title_en || next.title_ar}`}
+            >
+              <span className="artwork-nav-label">{ar ? 'العمل التالي' : 'Next artwork'}</span>
+              <strong lang={ar ? 'ar' : 'en'} dir={ar ? 'rtl' : 'ltr'}>
+                {ar ? next.title_ar : next.title_en || next.title_ar}
+              </strong>
+              <span className="artwork-nav-id" lang="en" dir="ltr">{next.id}</span>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </Link>
+          ) : <span aria-hidden="true" />}
+        </nav>
+      )}
       {related.length > 0 && (
         <section className="related">
           <h2>{ar ? 'أعمال أخرى' : 'Related works'} <span lang="en" dir="ltr">MORE FROM THE ARCHIVE</span></h2>
@@ -84,7 +153,7 @@ export function ArtworkDetail({ artwork: a, related }: { artwork: Artwork; relat
                 <div className="art-image">
                   <Image
                     src={x.thumbnail_url || x.image_url}
-                    alt={ar ? x.title_ar : x.title_en}
+                    alt={ar ? x.title_ar : x.title_en || x.title_ar}
                     width={1200}
                     height={900}
                     sizes="(max-width: 700px) 100vw, 33vw"
@@ -105,17 +174,21 @@ export function ArtworkDetail({ artwork: a, related }: { artwork: Artwork; relat
                   </svg></span>
                 </div>
                 <div className="art-meta">
-                  <span className="art-category">
-                    <span lang={ar && categoryLabelsAr[x.category] ? 'ar' : 'en'} dir={ar && categoryLabelsAr[x.category] ? 'rtl' : 'ltr'}>
-                      {ar ? categoryLabelsAr[x.category] ?? x.category : x.category}
+                  {x.medium && (
+                    <span className="art-category">
+                      <span lang={ar && mediumLabelsAr[x.medium] ? 'ar' : 'en'} dir={ar && mediumLabelsAr[x.medium] ? 'rtl' : 'ltr'}>
+                        {ar ? mediumLabelsAr[x.medium] ?? x.medium : x.medium}
+                      </span>
                     </span>
-                    {' · '}
-                    <span lang={ar && mediumLabelsAr[x.medium] ? 'ar' : 'en'} dir={ar && mediumLabelsAr[x.medium] ? 'rtl' : 'ltr'}>
-                      {ar ? mediumLabelsAr[x.medium] ?? x.medium : x.medium}
-                    </span>
-                  </span>
-                  <h3>{ar ? x.title_ar : x.title_en}</h3>
-                  <p lang={ar ? 'ar' : 'en'} dir={ar ? 'rtl' : 'ltr'}>{ar ? 'الفنان' : 'Artist'} / {ar ? x.artist_ar : x.artist_en}</p>
+                  )}
+                  <h3 lang={ar || !x.title_en ? 'ar' : 'en'} dir={ar || !x.title_en ? 'rtl' : 'ltr'}>
+                    {ar ? x.title_ar : x.title_en || x.title_ar}
+                  </h3>
+                  {(ar ? x.artist_ar : x.artist_en || x.artist_ar) && (
+                    <p lang={ar || !x.artist_en ? 'ar' : 'en'} dir={ar || !x.artist_en ? 'rtl' : 'ltr'}>
+                      {ar ? 'الفنان' : 'Artist'} / {ar ? x.artist_ar : x.artist_en || x.artist_ar}
+                    </p>
+                  )}
                 </div>
               </Link>
             ))}

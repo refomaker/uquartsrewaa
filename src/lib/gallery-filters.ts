@@ -9,6 +9,8 @@ export function filterArtworks(artworks: Artwork[], query: string, track: Exhibi
       artwork.title_en,
       artwork.artist_ar,
       artwork.artist_en,
+      artwork.description_ar,
+      artwork.description_en,
       ...artwork.keywords_ar,
       ...artwork.keywords_en,
       artwork.medium,
