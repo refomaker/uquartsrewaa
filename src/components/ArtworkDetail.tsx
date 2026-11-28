@@ -144,9 +144,9 @@ export function ArtworkDetail({
                   <Image
                     src={x.thumbnail_url || x.image_url}
                     alt={getLocalizedText(x, 'title', lang).value}
-                    width={1200}
-                    height={900}
-                    sizes="(max-width: 700px) 100vw, 33vw"
+                    width={x.image_width ?? 1200}
+                    height={x.image_height ?? 900}
+                    sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
                   />
                   <span className="art-id" lang="en" dir="ltr">{x.id}</span>
                   <span className="art-arrow" aria-hidden="true"><svg

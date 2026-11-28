@@ -25,7 +25,7 @@ export function SiteHeader() {
 
   const languageButton = (
     <button className="text-button" type="button" onClick={() => setLang(ar ? 'en' : 'ar')}>
-      {ar ? 'الإنجليزية' : 'Arabic'}
+      {ar ? 'English' : 'العربية'}
     </button>
   );
   const themeButton = (
