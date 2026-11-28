@@ -2,6 +2,8 @@ import type { Artwork } from "./types";
 
 const artistAr = "عبدالعزيز مبروك فيصل البركاتي";
 const artistEn = "Abdulaziz Mabrouk Faisal Al-Barakati";
+const newArtistAr = "ريماس السليماني";
+const newArtistEn = "Rimas Al-Sulaimani";
 const recordDate = "2026-11-28T00:00:00Z";
 
 // Local artwork records transcribed from the artist portfolio PDF.
@@ -259,6 +261,56 @@ export const demoArtworks: Artwork[] = [
     year: null,
     dimensions: "30 × 90",
     track: "nature-environment",
+    keywords_ar: [],
+    keywords_en: [],
+    status: "published",
+    created_at: recordDate,
+    updated_at: recordDate,
+  },
+  {
+    id: "RWA-012",
+    title_ar: "ملامح التوحيد",
+    title_en: "Features of Unification",
+    artist_ar: newArtistAr,
+    artist_en: newArtistEn,
+    description_ar:
+      "استوحيت الدرجات الرملية من أرض المملكة، واخترت الأخضر لإشارته إلى العلم السعودي. ومن خلال اجتماع هذه المساحات حول شخصية المؤسس، عبّرت عن توحيد المملكة بوصفه اجتماع مناطقٍ لكلٍّ منها طابعها ضمن وطن واحد.\n\nحدود الأشكال تُظهر كيف تجتمع الأجزاء، وآثار الفرشاة تُظهر كيف تكوّن كل جزء. أردت بهذا الاختيار أن تحمل اللوحة أثر اليد التي بنتها، مثلما يحمل الوطن أثر الجهود التي أسهمت في بنائه.\n\nوعندما ينظر المشاهد إليها من بعيد يرى التكوين متماسكًا، وحين يقترب يكتشف أن لكل مساحة اتجاهًا وملمسًا خاصًا. هكذا عبّرت عن الوحدة بوصفها اجتماع تفاصيل مختلفة، تحتفظ كلٌّ منها بأثرها داخل الصورة الكاملة.",
+    description_en:
+      "I drew inspiration from the Kingdom’s sandy land tones and chose green for its reference to the Saudi flag. By bringing these areas together around the figure of the Founder, I expressed the unification of the Kingdom as regions coming together, each with its own character, within one nation.\n\nThe shapes’ boundaries show how the parts come together, while the brushstrokes show how each part was formed. Through this choice, I wanted the painting to carry the trace of the hand that built it, just as the nation carries the trace of the efforts that helped build it.\n\nFrom a distance, viewers see a cohesive composition. Up close, they discover that each area has its own direction and texture. This is how I expressed unity: as different details coming together, each retaining its mark within the complete image.",
+    image_url: "/artworks/rewaa-submitted-photos/rwa-012.jpg",
+    image_width: 880,
+    image_height: 1215,
+    thumbnail_url: null,
+    category: "Painting",
+    medium: "",
+    year: null,
+    dimensions: "70 × 50 cm",
+    track: "heritage",
+    keywords_ar: [],
+    keywords_en: [],
+    status: "published",
+    created_at: recordDate,
+    updated_at: recordDate,
+  },
+  {
+    id: "RWA-013",
+    title_ar: "يا مُستجيب",
+    title_en: "O Responder",
+    artist_ar: newArtistAr,
+    artist_en: newArtistEn,
+    description_ar:
+      "تجسيد لأغنية الفنان محمد عبده.\n\nيصور هذا العمل حالة الانتظار بوصفها مساحة بين الحضور والغياب، هنا الغزال يتحول إلى صورة المحبوب البعيد، ويعبّر التوهج الموقد في الجسد عن أثر الشوق، والأفق المفتوح مسافة بين التمني واللقاء.",
+    description_en:
+      "A depiction of a song by the artist Mohammed Abdu.\n\nThis work portrays waiting as a space between presence and absence. Here, the gazelle becomes an image of the distant beloved; the ember-like glow in the body expresses the trace of longing, and the open horizon is a distance between wishing and meeting.",
+    image_url: "/artworks/rewaa-submitted-photos/rwa-013.jpg",
+    image_width: 1050,
+    image_height: 1030,
+    thumbnail_url: null,
+    category: "Painting",
+    medium: "",
+    year: null,
+    dimensions: "50 × 50 cm",
+    track: "nostalgia-memory",
     keywords_ar: [],
     keywords_en: [],
     status: "published",

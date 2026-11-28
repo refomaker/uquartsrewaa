@@ -1,6 +1,6 @@
 # Rewaa | رواء — UQU Arts archive
 
-A bilingual art archive and exhibition site for Rewaa, organized by the Designs & Arts Club at Umm Al-Qura University. The local fallback collection contains 11 portfolio records (`RWA-001` through `RWA-011`), ordered alphabetically by Arabic title. Their active image files are in `public/artworks/rewaa-submitted-photos/`. The artist credit is عبدالعزيز مبروك فيصل البركاتي (Abdulaziz Mabrouk Faisal Al-Barakati). English titles and briefs are translated from the supplied artist descriptions; years and media remain empty when the source does not provide them.
+A bilingual art archive and exhibition site for Rewaa, organized by the Designs & Arts Club at Umm Al-Qura University. The local fallback collection contains 13 portfolio records (`RWA-001` through `RWA-013`), ordered alphabetically by Arabic title. Their active image files are in `public/artworks/rewaa-submitted-photos/`. The collection includes works by عبدالعزيز مبروك فيصل البركاتي (Abdulaziz Mabrouk Faisal Al-Barakati) and ريماس السليماني (Rimas Al-Sulaimani). English titles and briefs are translated from the supplied artist descriptions; years and media remain empty when the source does not provide them.
 
 The repository contains University and club logo assets, but does not record formal authorization to use the University logo. Confirm the required approval before distributing further public materials.
 
@@ -15,7 +15,7 @@ pnpm dev
 
 Open http://localhost:3000. During development, Next.js writes to `.next-dev`; setting `REWAA_PREVIEW=1` uses `.next-preview`. The production build uses Next.js's default `.next` output.
 
-Without Supabase credentials, the public site uses the 11 local portfolio records. Admin features and persistent storage require Supabase setup.
+Without Supabase credentials, the public site uses the 13 local portfolio records. Admin features and persistent storage require Supabase setup.
 
 ## Project structure
 
