@@ -13,6 +13,7 @@ type LocalizedMetadataProps = {
   siteName_en?: string;
   imageAlt_ar?: string;
   imageAlt_en?: string;
+  imageUrl?: string;
 };
 
 function setMeta(attribute: 'name' | 'property', key: string, content: string) {
@@ -30,7 +31,10 @@ function setMeta(attribute: 'name' | 'property', key: string, content: string) {
 export function LocalizedMetadata(props: LocalizedMetadataProps) {
   const { lang } = useSitePreferences();
   const title = getLocalizedText(props, 'title', lang).value;
-  const description = getLocalizedText(props, 'description', lang).value;
+  const rawDescription = getLocalizedText(props, 'description', lang).value.trim().replace(/\s+/g, ' ');
+  const description = rawDescription.length > 200
+    ? `${rawDescription.slice(0, 197).trimEnd()}…`
+    : rawDescription;
   const siteName = getLocalizedText(
     {
       siteName_ar: props.siteName_ar ?? 'معرض رواء',
@@ -59,11 +63,16 @@ export function LocalizedMetadata(props: LocalizedMetadataProps) {
       setMeta('property', 'og:description', description);
       setMeta('property', 'og:site_name', siteName);
       setMeta('property', 'og:locale', lang === 'ar' ? 'ar_SA' : 'en_US');
+      setMeta('property', 'og:locale:alternate', lang === 'ar' ? 'en_US' : 'ar_SA');
       setMeta('property', 'og:image:alt', imageAlt);
       setMeta('name', 'twitter:title', title);
       setMeta('name', 'twitter:description', description);
       setMeta('name', 'twitter:image:alt', imageAlt);
-      document.querySelectorAll('meta[property="og:locale:alternate"]').forEach((element) => element.remove());
+      if (props.imageUrl) {
+        const imageUrl = new URL(props.imageUrl, window.location.origin).toString();
+        setMeta('property', 'og:image', imageUrl);
+        setMeta('name', 'twitter:image', imageUrl);
+      }
     };
 
     applyLocalizedMetadata();
@@ -71,7 +80,7 @@ export function LocalizedMetadata(props: LocalizedMetadataProps) {
     observer.observe(document.head, { childList: true, subtree: true, attributes: true });
 
     return () => observer.disconnect();
-  }, [description, imageAlt, lang, siteName, title]);
+  }, [description, imageAlt, lang, props.imageUrl, siteName, title]);
 
   return null;
 }

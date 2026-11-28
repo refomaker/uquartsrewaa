@@ -66,6 +66,7 @@
 }
   .site {
     min-height: 100vh;
+    min-height: 100dvh;
     background: var(--paper);
     color: var(--ink);
     transition: background .25s,color .25s
@@ -827,6 +828,7 @@
     background: var(--brand-light-neutral);
     color: var(--brand-deep-petrol);
     min-height: 100vh;
+    min-height: 100dvh;
     padding: 50px max(5%,calc((100% - 1180px)/2));
     font-family: var(--font-ui)
 }

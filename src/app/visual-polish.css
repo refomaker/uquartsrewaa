@@ -1,6 +1,8 @@
 
   /* Rewaa visual polish: atmospheric surfaces and quiet, accessible motion. */
   :root {
+    --page-bg: #fff;
+    --footer-bg: radial-gradient(ellipse at 88% 0%, rgba(131, 221, 229, .04), transparent 32%), linear-gradient(110deg, #204d53, #367d76);
     --brand-gold-text: #715414;
     --surface-glow: rgba(85, 182, 194, .12);
     --surface-mint: rgba(185, 226, 217, .18);
@@ -9,6 +11,8 @@
     --motion-ease: cubic-bezier(.2, .7, .25, 1);
 }
   html.dark {
+    --page-bg: #173a3b;
+    --footer-bg: radial-gradient(ellipse at 88% 0%, rgba(131, 221, 229, .14), transparent 34%), linear-gradient(110deg, #173a3b, #28635f);
     --surface-glow: rgba(85, 182, 194, .16);
     --surface-mint: rgba(131, 221, 229, .08);
     --surface-shadow: 0 22px 58px rgba(0, 19, 21, .18);
@@ -17,6 +21,14 @@
   html,
 body {
     overflow-x: clip;
+}
+  html {
+    background: linear-gradient(to bottom, var(--page-bg) 50%, transparent 50%), var(--footer-bg);
+}
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--page-bg);
 }
   .site {
     background-image: radial-gradient(ellipse at 82% 9%, var(--surface-glow), transparent 28rem),
@@ -286,13 +298,11 @@ body {
   .footer {
     position: relative;
     overflow: hidden;
-    background: radial-gradient(ellipse at 88% 0%, rgba(131, 221, 229, .04), transparent 32%),
-    linear-gradient(110deg, #204d53, #367d76);
+    background: var(--footer-bg);
 }
   .site.dark .footer,
 .footer.dark {
-    background: radial-gradient(ellipse at 88% 0%, rgba(131, 221, 229, .14), transparent 34%),
-    linear-gradient(110deg, #173a3b, #28635f);
+    background: var(--footer-bg);
 }
   .footer::before {
     position: absolute;
@@ -369,6 +379,7 @@ body {
     align-items: center;
     gap: 14px;
     padding-block: 10px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     font-size: clamp(10px, 2.7vw, 12px);
 }
   .footer-contact-row > span {
@@ -378,6 +389,7 @@ body {
   /* The shared footer sits outside the page-specific theme wrapper. */
   body {
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
 }
@@ -476,10 +488,16 @@ body {
     min-height: 44px;
 }
   .about-link {
-    display: grid;
-    width: 44px;
-    height: 44px;
-    place-items: center;
+    display: inline-flex;
+    width: auto;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-inline: 14px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 14px;
 }
   .search-box,
 .filters select {
@@ -917,6 +935,65 @@ body {
   max-width: 100%;
   max-height: min(72vh, 680px);
   object-fit: contain;
+}
+
+.artwork-share-wrap {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.share-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--brand-deep-petrol);
+  color: var(--brand-white);
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.share-button:hover {
+  transform: translateY(-1px);
+  border-color: var(--brand-turquoise);
+  background: var(--brand-teal-green);
+}
+
+.dark .share-button {
+  border-color: var(--brand-turquoise);
+  background: var(--brand-turquoise);
+  color: #173a3b;
+}
+
+.dark .share-button:hover {
+  background: var(--brand-light-cyan);
+  border-color: var(--brand-light-cyan);
+}
+
+.share-message {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about-link svg {
+  flex: 0 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-button {
+    transition: none;
+  }
+
+  .share-button:hover {
+    transform: none;
+  }
 }
 
 .detail-artist {

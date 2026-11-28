@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useState } from 'react';
 import type { Artwork } from '@/lib/types';
 import { useSitePreferences } from '@/components/ThemeProvider';
 import { LocalizedMetadata } from '@/components/LocalizedMetadata';
@@ -29,6 +30,7 @@ export function ArtworkDetail({
   previous?: Artwork;
   next?: Artwork;
 }) {
+  const [shareMessage, setShareMessage] = useState('');
   const { lang, theme } = useSitePreferences();
   const ar = lang === 'ar';
   const title = getLocalizedText(a, 'title', lang);
@@ -47,6 +49,30 @@ export function ArtworkDetail({
   const descriptionEn = getLocalizedText(a, 'description', 'en').value;
   const artistAr = getLocalizedText(a, 'artist', 'ar').value;
   const artistEn = getLocalizedText(a, 'artist', 'en').value;
+  const dimensions = a.dimensions?.trim().replace(/\s*(cm|سم)$/i, '');
+  const localizedDimensions = dimensions
+    ? `${ar ? dimensions.replace(/\d/g, (digit) => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]) : dimensions} ${ar ? 'سم' : 'cm'}`
+    : '';
+
+  async function shareArtwork() {
+    const shareData = { title: title.value, url: window.location.href };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareData.url);
+      setShareMessage(ar ? 'تم نسخ الرابط' : 'Link copied');
+    } catch {
+      setShareMessage(ar ? 'تعذرت مشاركة الرابط' : 'Unable to share link');
+    }
+  }
 
   return (
     <main className={`site ${theme}`} dir={ar ? 'rtl' : 'ltr'} lang={lang}>
@@ -57,6 +83,7 @@ export function ArtworkDetail({
         description_en={descriptionEn}
         imageAlt_ar={[titleAr, artistAr].filter(Boolean).join(' — ')}
         imageAlt_en={[titleEn, artistEn].filter(Boolean).join(' — ')}
+        imageUrl={a.image_url}
       />
       <article className="detail">
         <div className="detail-image">
@@ -90,8 +117,17 @@ export function ArtworkDetail({
               </div>
             )}
             {a.year && <div><dt>{ar ? 'السنة' : 'Year'}</dt><dd>{a.year}</dd></div>}
-            {a.dimensions && <div><dt>{ar ? 'الأبعاد' : 'Dimensions'}</dt><dd lang="en" dir="ltr">{a.dimensions}</dd></div>}
+            {localizedDimensions && <div><dt>{ar ? 'الأبعاد' : 'Dimensions'}</dt><dd lang={ar ? 'ar' : 'en'} dir="ltr">{localizedDimensions}</dd></div>}
           </dl>
+          <div className="artwork-share-wrap">
+            <button className="share-button" type="button" onClick={shareArtwork}>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {ar ? 'مشاركة العمل' : 'Share artwork'}
+            </button>
+            <span className="share-message" aria-live="polite">{shareMessage}</span>
+          </div>
         </div>
       </article>
       {(previous || next) && (

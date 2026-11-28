@@ -16,7 +16,15 @@ const DEFAULT_SHARE_IMAGE: ShareImage = {
 // Child segments replace openGraph/twitter wholesale, so provide a default image here.
 export function shareMetadata(title: string, description: string, { type = 'website', image = DEFAULT_SHARE_IMAGE }: { type?: 'website' | 'article'; image?: ShareImage } = {}): Pick<Metadata, 'openGraph' | 'twitter'> {
   return {
-    openGraph: { type, title, description, siteName: SITE_NAME, locale: 'ar_SA', images: [image] },
+    openGraph: {
+      type,
+      title,
+      description,
+      siteName: SITE_NAME,
+      locale: 'ar_SA',
+      alternateLocale: 'en_US',
+      images: [image],
+    },
     twitter: { card: 'summary_large_image', site: '@uquarts', title, description, images: [image] },
   };
 }

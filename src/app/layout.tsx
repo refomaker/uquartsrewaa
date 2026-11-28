@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google';
 // @ts-ignore: CSS side-effect imports are handled by Next.js and its bundler.
 import './globals.css';
@@ -32,6 +32,16 @@ export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: TITLE_TEMPLATE },
   description: SITE_DESCRIPTION,
   ...shareMetadata(SITE_TITLE, SITE_DESCRIPTION),
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#eaf8f8' },
+    { media: '(prefers-color-scheme: dark)', color: '#173a3b' },
+  ],
 };
 
 const initializePreferences = `

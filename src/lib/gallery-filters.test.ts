@@ -39,7 +39,7 @@ describe('archive track filtering', () => {
     const imageUrls = demoArtworks.map((artwork) => artwork.image_url);
 
     expect(new Set(imageUrls).size).toBe(11);
-    expect(imageUrls.every((imageUrl) => imageUrl.startsWith('/artworks/rewaa-collection/')))
+    expect(imageUrls.every((imageUrl) => imageUrl.startsWith('/artworks/rewaa-submitted-photos/')))
       .toBe(true);
   });
 

@@ -44,6 +44,7 @@ export default function ClubPage() {
             alt={ar ? 'شعار نادي التصاميم والفنون' : 'Designs & Arts Club logo'}
             width={2619}
             height={573}
+            sizes="(max-width: 600px) 82vw, 480px"
             className="club-title-logo"
           />
         </h1>
@@ -55,6 +56,7 @@ export default function ClubPage() {
             alt={ar ? 'شعار نادي التصاميم والفنون' : 'Designs & Arts Club logo'}
             width={637}
             height={574}
+            sizes="(max-width: 600px) 96px, 140px"
             className="club-brand-logo"
           />
           <p lang={identity.language} dir={identity.direction}>{identity.value}</p>

@@ -17,6 +17,7 @@ export function SiteFooter() {
           alt={ar ? 'شعار جامعة أم القرى' : 'Umm Al-Qura University logo'}
           width={1532}
           height={640}
+          sizes="(max-width: 600px) 112px, 160px"
           className="footer-university-logo"
         />
         <FooterContactLinks lang={lang} />

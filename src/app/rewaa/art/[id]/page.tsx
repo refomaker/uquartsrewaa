@@ -16,14 +16,17 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
   const origin = process.env.PRODUCTION_SITE_URL;
   const title = getLocalizedText(artwork, 'title', 'ar').value;
-  const description = getLocalizedText(artwork, 'description', 'ar').value;
+  const rawDescription = getLocalizedText(artwork, 'description', 'ar').value.trim().replace(/\s+/g, ' ');
+  const description = rawDescription.length > 200
+    ? `${rawDescription.slice(0, 197).trimEnd()}…`
+    : rawDescription;
   const artist = getLocalizedText(artwork, 'artist', 'ar').value;
   const imageAlt = [title, artist].filter(Boolean).join(' — ');
 
   return {
     title,
     description,
-    ...shareMetadata(`${title} | معرض رواء`, description, {
+    ...shareMetadata(title, description, {
       type: 'article',
       image: { url: artwork.image_url, alt: imageAlt },
     }),

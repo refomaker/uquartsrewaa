@@ -37,7 +37,16 @@ export function SiteHeader() {
       aria-pressed={theme === 'dark'}
       onClick={toggleTheme}
     >
-      {theme === 'light' ? '☾' : '☼'}
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+        {theme === 'light' ? (
+          <path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        ) : (
+          <>
+            <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </>
+        )}
+      </svg>
     </button>
   );
   const separator = (key: string) => <span key={key} className="nav-separator" aria-hidden="true">║</span>;
@@ -56,6 +65,7 @@ export function SiteHeader() {
           alt=""
           width={1532}
           height={640}
+          sizes="(max-width: 600px) 112px, 160px"
           className="brand-logo"
         />
       </Link>

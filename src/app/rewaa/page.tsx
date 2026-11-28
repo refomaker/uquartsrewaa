@@ -9,7 +9,7 @@ import { getLocalizedText } from '@/lib/localization';
 const copy = {
   title_ar: 'عن رواء',
   title_en: 'About Rewaa',
-  paragraphOne_ar: 'رواء ملتقى إبداعي ينظّمه نادي التصاميم والفنون بجامعة أم القرى، ويجمع المواهب الفنية والندية الطلابية في مساحة تحتفي بالتعلّم والإنتاج الفني والتواصل المهني.',
+  paragraphOne_ar: 'رواء ملتقى إبداعي ينظّمه نادي التصاميم والفنون بجامعة أم القرى، ويجمع المواهب الفنية والأندية الطلابية في مساحة تحتفي بالتعلّم والإنتاج الفني والتواصل المهني.',
   paragraphOne_en: 'Rewaa is a creative gathering organized by the Designs & Arts Club at Umm Al-Qura University. It brings together artistic talents and student clubs in a space that celebrates learning, artistic production, and professional exchange.',
   paragraphTwo_ar: 'على مدى خمسة أيام، يخوض الزوار تجربة متنوعة تشمل المعرض الفني الرئيسي، وورش العمل، ومختبر الأفكار، والمعرض الحي، إلى جانب المسابقات الفنية والتجارب التفاعلية التي تعزّز التعاون وتبادل الخبرات، وتتيح للمبدعين عرض أعمالهم ومشاركة أفكارهم.',
   paragraphTwo_en: 'Over five days, visitors enjoy a varied experience that includes the main art exhibition, workshops, the Ideas Lab, live exhibitions, art competitions, and interactive experiences that encourage collaboration and the exchange of expertise, while giving creatives a place to present their work and share their ideas.',
@@ -47,6 +47,7 @@ export default function AboutRewaaPage() {
             alt=""
             width={dark ? 1054 : 1073}
             height={dark ? 1008 : 986}
+            sizes="(max-width: 600px) 84vw, 520px"
             className="about-title-logo"
           />
         </h1>
@@ -60,6 +61,7 @@ export default function AboutRewaaPage() {
             alt={ar ? 'شعار نادي التصاميم والفنون' : 'Designs & Arts Club logo'}
             width={637}
             height={574}
+            sizes="(max-width: 600px) 96px, 140px"
             className="club-brand-logo"
           />
           <div>
