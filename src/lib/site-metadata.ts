@@ -8,12 +8,15 @@ export const TITLE_TEMPLATE = '%s | معرض رواء';
 
 type ShareImage = { url: string; alt: string };
 
-// Child segments replace openGraph/twitter wholesale, so every page builds them here.
-// Without `image`, the share image comes from src/app/opengraph-image.png and twitter-image.png.
-// Pages whose own openGraph is set by generateMetadata don't inherit those files, so they must pass one.
-export function shareMetadata(title: string, description: string, { type = 'website', image }: { type?: 'website' | 'article'; image?: ShareImage } = {}): Pick<Metadata, 'openGraph' | 'twitter'> {
+const DEFAULT_SHARE_IMAGE: ShareImage = {
+  url: '/club-social-card.png',
+  alt: 'شعار نادي التصاميم والفنون',
+};
+
+// Child segments replace openGraph/twitter wholesale, so provide a default image here.
+export function shareMetadata(title: string, description: string, { type = 'website', image = DEFAULT_SHARE_IMAGE }: { type?: 'website' | 'article'; image?: ShareImage } = {}): Pick<Metadata, 'openGraph' | 'twitter'> {
   return {
-    openGraph: { type, title, description, siteName: SITE_NAME, locale: 'ar_SA', ...(image && { images: [image] }) },
-    twitter: { card: 'summary_large_image', site: '@uquarts', title, description, ...(image && { images: [image] }) },
+    openGraph: { type, title, description, siteName: SITE_NAME, locale: 'ar_SA', images: [image] },
+    twitter: { card: 'summary_large_image', site: '@uquarts', title, description, images: [image] },
   };
 }
