@@ -849,6 +849,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  direction: ltr;
 }
 
 .footer-university-logo {
@@ -856,7 +857,12 @@ body {
   width: clamp(96px, 14vw, 170px);
   height: auto;
   flex: 0 1 auto;
+  order: 2;
   object-fit: contain;
+}
+
+.footer-contact-links {
+  order: 1;
 }
 
 .footer-contact-row > .footer-copyright {

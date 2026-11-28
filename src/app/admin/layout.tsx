@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'لوحة الإدارة · Admin',
+  title: 'Admin panel',
   robots: { index: false, follow: false },
 };
 

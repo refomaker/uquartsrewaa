@@ -7,9 +7,10 @@ import { FooterContactLinks } from '@/components/FooterContactLinks';
 export function SiteFooter() {
   const { lang, theme } = useSitePreferences();
   const ar = lang === 'ar';
+  const copyright = '© 2026 Created, launched & managed by Refal Abdullsalam · Artwork belongs to its creators.';
 
   return (
-    <footer className={`footer footer-contact-row ${theme}`} lang={lang} dir={ar ? 'rtl' : 'ltr'}>
+    <footer className={`footer footer-contact-row ${theme}`} lang={lang} dir="ltr">
       <div className="footer-top-row">
         <Image
           src="/logos/university-horizontal-white.png"
@@ -21,7 +22,7 @@ export function SiteFooter() {
         <FooterContactLinks lang={lang} />
       </div>
       <span className="footer-copyright" lang="en" dir="ltr">
-        © 2026 Created, launched &amp; managed by Refal Abdullsalam · Artwork belongs to its creators.
+        {copyright}
       </span>
     </footer>
   );

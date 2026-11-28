@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { shareMetadata } from '@/lib/site-metadata';
 
 const title = 'عن النادي';
-const description = 'نادي التصاميم والفنون بجامعة أم القرى | About the Designs & Arts Club at Umm Al-Qura University.';
+const description = 'نادي التصاميم والفنون بجامعة أم القرى.';
 
 export const metadata: Metadata = {
   title,

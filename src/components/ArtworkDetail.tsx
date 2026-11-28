@@ -4,6 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Artwork } from '@/lib/types';
 import { useSitePreferences } from '@/components/ThemeProvider';
+import { LocalizedMetadata } from '@/components/LocalizedMetadata';
+import { getLocalizedText } from '@/lib/localization';
 
 const mediumLabelsAr: Record<string, string> = {
   'Oil on canvas': 'ألوان زيتية على قماش',
@@ -29,26 +31,38 @@ export function ArtworkDetail({
 }) {
   const { lang, theme } = useSitePreferences();
   const ar = lang === 'ar';
-  const secondaryLang = ar ? 'en' : 'ar';
-  const medium = ar ? mediumLabelsAr[a.medium] ?? a.medium : a.medium;
-  const mediumLang = ar && mediumLabelsAr[a.medium] ? 'ar' : 'en';
-  const primaryTitle = ar ? a.title_ar : a.title_en || a.title_ar;
-  const primaryTitleLang = ar || !a.title_en ? 'ar' : 'en';
-  const secondaryTitle = ar ? a.title_en : '';
-  const primaryDescription = ar ? a.description_ar : a.description_en || a.description_ar;
-  const primaryDescriptionLang = ar || !a.description_en ? 'ar' : 'en';
-  const secondaryDescription = ar ? a.description_en : '';
-  const primaryArtist = ar ? a.artist_ar : a.artist_en || a.artist_ar;
-  const primaryArtistLang = ar || !a.artist_en ? 'ar' : 'en';
-  const secondaryArtist = ar ? a.artist_en : '';
+  const title = getLocalizedText(a, 'title', lang);
+  const description = getLocalizedText(a, 'description', lang);
+  const artist = getLocalizedText(a, 'artist', lang);
+  const medium = getLocalizedText(
+    { medium_ar: mediumLabelsAr[a.medium], medium_en: a.medium },
+    'medium',
+    lang,
+  );
+  const previousTitle = previous ? getLocalizedText(previous, 'title', lang) : null;
+  const nextTitle = next ? getLocalizedText(next, 'title', lang) : null;
+  const titleAr = getLocalizedText(a, 'title', 'ar').value;
+  const titleEn = getLocalizedText(a, 'title', 'en').value;
+  const descriptionAr = getLocalizedText(a, 'description', 'ar').value;
+  const descriptionEn = getLocalizedText(a, 'description', 'en').value;
+  const artistAr = getLocalizedText(a, 'artist', 'ar').value;
+  const artistEn = getLocalizedText(a, 'artist', 'en').value;
 
   return (
     <main className={`site ${theme}`} dir={ar ? 'rtl' : 'ltr'} lang={lang}>
+      <LocalizedMetadata
+        title_ar={`${titleAr} | معرض رواء`}
+        title_en={`${titleEn} | Rewaa Exhibition`}
+        description_ar={descriptionAr}
+        description_en={descriptionEn}
+        imageAlt_ar={[titleAr, artistAr].filter(Boolean).join(' — ')}
+        imageAlt_en={[titleEn, artistEn].filter(Boolean).join(' — ')}
+      />
       <article className="detail">
         <div className="detail-image">
           <Image
             src={a.image_url}
-            alt={ar ? `صورة العمل الفني: ${a.title_ar}` : `Artwork: ${a.title_en || a.title_ar}`}
+            alt={title.value}
             width={a.image_width ?? 1200}
             height={a.image_height ?? 900}
             priority
@@ -57,46 +71,22 @@ export function ArtworkDetail({
         </div>
         <div className="detail-info">
           <span className="eyebrow" lang="en" dir="ltr">{a.id}</span>
-          <h1 lang={primaryTitleLang} dir={primaryTitleLang === 'ar' ? 'rtl' : 'ltr'}>
-            {primaryTitle}
-          </h1>
-          {secondaryTitle && (
-            <p className="detail-en" lang={secondaryLang} dir={ar ? 'ltr' : 'rtl'}>
-              {secondaryTitle}
-            </p>
-          )}
-          {primaryArtist && (
+          <h1 lang={title.language} dir={title.direction}>{title.value}</h1>
+          {artist.value && (
             <p className="detail-artist">
-              <span lang={primaryArtistLang} dir={primaryArtistLang === 'ar' ? 'rtl' : 'ltr'}>
-                {primaryArtist}
+              <span lang={artist.language} dir={artist.direction}>
+                {artist.language === 'ar' ? 'الفنان' : 'Artist'} / {artist.value}
               </span>
-              {secondaryArtist && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span className="detail-secondary" lang={secondaryLang} dir={ar ? 'ltr' : 'rtl'}>
-                    {secondaryArtist}
-                  </span>
-                </>
-              )}
             </p>
           )}
           <div className="detail-description">
-            {primaryDescription && (
-              <p lang={primaryDescriptionLang} dir={primaryDescriptionLang === 'ar' ? 'rtl' : 'ltr'}>
-                {primaryDescription}
-              </p>
-            )}
-            {secondaryDescription && (
-              <p className="detail-secondary" lang={secondaryLang} dir={ar ? 'ltr' : 'rtl'}>
-                {secondaryDescription}
-              </p>
-            )}
+            {description.value && <p lang={description.language} dir={description.direction}>{description.value}</p>}
           </div>
           <dl className="facts">
-            {medium && (
+            {medium.value && (
               <div>
-                <dt>{ar ? 'الخامة' : 'Medium'}</dt>
-                <dd lang={mediumLang} dir={mediumLang === 'ar' ? 'rtl' : 'ltr'}>{medium}</dd>
+                <dt>{medium.language === 'ar' ? 'الخامة' : 'Medium'}</dt>
+                <dd lang={medium.language} dir={medium.direction}>{medium.value}</dd>
               </div>
             )}
             {a.year && <div><dt>{ar ? 'السنة' : 'Year'}</dt><dd>{a.year}</dd></div>}
@@ -114,11 +104,11 @@ export function ArtworkDetail({
             <Link
               className="artwork-nav-link artwork-nav-link--previous"
               href={`/rewaa/art/${previous.id}`}
-              aria-label={ar ? `العمل السابق: ${previous.title_ar}` : `Previous artwork: ${previous.title_en || previous.title_ar}`}
+              aria-label={ar ? `العمل السابق: ${previousTitle?.value}` : `Previous artwork: ${previousTitle?.value}`}
             >
-              <span className="artwork-nav-label">{ar ? 'العمل السابق' : 'Previous artwork'}</span>
-              <strong lang={ar ? 'ar' : 'en'} dir={ar ? 'rtl' : 'ltr'}>
-                {ar ? previous.title_ar : previous.title_en || previous.title_ar}
+              <span className="artwork-nav-label">{previousTitle?.language === 'ar' ? 'العمل السابق' : 'Previous artwork'}</span>
+              <strong lang={previousTitle?.language} dir={previousTitle?.direction}>
+                {previousTitle?.value}
               </strong>
               <span className="artwork-nav-id" lang="en" dir="ltr">{previous.id}</span>
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
@@ -130,11 +120,11 @@ export function ArtworkDetail({
             <Link
               className="artwork-nav-link artwork-nav-link--next"
               href={`/rewaa/art/${next.id}`}
-              aria-label={ar ? `العمل التالي: ${next.title_ar}` : `Next artwork: ${next.title_en || next.title_ar}`}
+              aria-label={ar ? `العمل التالي: ${nextTitle?.value}` : `Next artwork: ${nextTitle?.value}`}
             >
-              <span className="artwork-nav-label">{ar ? 'العمل التالي' : 'Next artwork'}</span>
-              <strong lang={ar ? 'ar' : 'en'} dir={ar ? 'rtl' : 'ltr'}>
-                {ar ? next.title_ar : next.title_en || next.title_ar}
+              <span className="artwork-nav-label">{nextTitle?.language === 'ar' ? 'العمل التالي' : 'Next artwork'}</span>
+              <strong lang={nextTitle?.language} dir={nextTitle?.direction}>
+                {nextTitle?.value}
               </strong>
               <span className="artwork-nav-id" lang="en" dir="ltr">{next.id}</span>
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
@@ -146,14 +136,14 @@ export function ArtworkDetail({
       )}
       {related.length > 0 && (
         <section className="related">
-          <h2>{ar ? 'أعمال أخرى' : 'Related works'} <span lang="en" dir="ltr">MORE FROM THE ARCHIVE</span></h2>
+          <h2>{ar ? 'أعمال أخرى' : 'Related works'}</h2>
           <div className="related-grid">
             {related.map((x) => (
               <Link className="art-card related-card" href={`/rewaa/art/${x.id}`} key={x.id}>
                 <div className="art-image">
                   <Image
                     src={x.thumbnail_url || x.image_url}
-                    alt={ar ? x.title_ar : x.title_en || x.title_ar}
+                    alt={getLocalizedText(x, 'title', lang).value}
                     width={1200}
                     height={900}
                     sizes="(max-width: 700px) 100vw, 33vw"
@@ -176,17 +166,22 @@ export function ArtworkDetail({
                 <div className="art-meta">
                   {x.medium && (
                     <span className="art-category">
-                      <span lang={ar && mediumLabelsAr[x.medium] ? 'ar' : 'en'} dir={ar && mediumLabelsAr[x.medium] ? 'rtl' : 'ltr'}>
-                        {ar ? mediumLabelsAr[x.medium] ?? x.medium : x.medium}
-                      </span>
+                      {(() => {
+                        const localizedMedium = getLocalizedText(
+                          { medium_ar: mediumLabelsAr[x.medium], medium_en: x.medium },
+                          'medium',
+                          lang,
+                        );
+                        return <span lang={localizedMedium.language} dir={localizedMedium.direction}>{localizedMedium.value}</span>;
+                      })()}
                     </span>
                   )}
-                  <h3 lang={ar || !x.title_en ? 'ar' : 'en'} dir={ar || !x.title_en ? 'rtl' : 'ltr'}>
-                    {ar ? x.title_ar : x.title_en || x.title_ar}
+                  <h3 lang={getLocalizedText(x, 'title', lang).language} dir={getLocalizedText(x, 'title', lang).direction}>
+                    {getLocalizedText(x, 'title', lang).value}
                   </h3>
-                  {(ar ? x.artist_ar : x.artist_en || x.artist_ar) && (
-                    <p lang={ar || !x.artist_en ? 'ar' : 'en'} dir={ar || !x.artist_en ? 'rtl' : 'ltr'}>
-                      {ar ? 'الفنان' : 'Artist'} / {ar ? x.artist_ar : x.artist_en || x.artist_ar}
+                  {getLocalizedText(x, 'artist', lang).value && (
+                    <p lang={getLocalizedText(x, 'artist', lang).language} dir={getLocalizedText(x, 'artist', lang).direction}>
+                      {getLocalizedText(x, 'artist', lang).language === 'ar' ? 'الفنان' : 'Artist'} / {getLocalizedText(x, 'artist', lang).value}
                     </p>
                   )}
                 </div>

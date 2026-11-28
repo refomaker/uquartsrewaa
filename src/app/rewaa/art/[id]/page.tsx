@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { ArtworkDetail } from '@/components/ArtworkDetail';
 import { getArtwork, getPublishedArtworks } from '@/lib/data';
+import { getLocalizedText } from '@/lib/localization';
 import { shareMetadata } from '@/lib/site-metadata';
 
 export const dynamic = 'force-dynamic';
@@ -10,15 +11,14 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const artwork = await getArtwork(id);
 
   if (!artwork) {
-    return { title: 'العمل غير متاح · Artwork unavailable' };
+    return { title: 'العمل غير متاح' };
   }
 
   const origin = process.env.PRODUCTION_SITE_URL;
-  const title = artwork.title_en
-    ? `${artwork.title_ar} · ${artwork.title_en}`
-    : artwork.title_ar;
-  const description = artwork.description_en || artwork.description_ar;
-  const imageAlt = [artwork.title_ar, artwork.artist_ar].filter(Boolean).join(' — ');
+  const title = getLocalizedText(artwork, 'title', 'ar').value;
+  const description = getLocalizedText(artwork, 'description', 'ar').value;
+  const artist = getLocalizedText(artwork, 'artist', 'ar').value;
+  const imageAlt = [title, artist].filter(Boolean).join(' — ');
 
   return {
     title,
