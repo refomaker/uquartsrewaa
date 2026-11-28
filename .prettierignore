@@ -1,0 +1,12 @@
+node_modules/
+.next*
+.next-dev-backup-*/
+.next-dev-stale-*/
+build/
+public/
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+tmp/
+.review-*/
+next-env.d.ts

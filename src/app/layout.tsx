@@ -1,30 +1,36 @@
-import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google';
+import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
 // @ts-ignore: CSS side-effect imports are handled by Next.js and its bundler.
-import './globals.css';
+import "./globals.css";
 // @ts-ignore: CSS side-effect imports are handled by Next.js and its bundler.
-import './visual-polish.css';
-import { ThemeProvider } from '@/components/ThemeProvider';
-import { SiteHeader } from '@/components/SiteHeader';
-import { SiteFooter } from '@/components/SiteFooter';
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, TITLE_TEMPLATE, shareMetadata } from '@/lib/site-metadata';
+import "./visual-polish.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import {
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+  TITLE_TEMPLATE,
+  shareMetadata,
+} from "@/lib/site-metadata";
 
 const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-ibm-plex-sans',
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ibm-plex-sans",
 });
 
 const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
-  subsets: ['arabic'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-ibm-plex-sans-arabic',
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ibm-plex-sans-arabic",
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-ibm-plex-mono',
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-ibm-plex-mono",
 });
 
 export const metadata: Metadata = {
@@ -35,12 +41,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
-  viewportFit: 'cover',
+  viewportFit: "cover",
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#eaf8f8' },
-    { media: '(prefers-color-scheme: dark)', color: '#173a3b' },
+    { media: "(prefers-color-scheme: light)", color: "#eaf8f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#173a3b" },
   ],
 };
 
@@ -60,7 +66,9 @@ const initializePreferences = `
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body className={`${ibmPlexSans.variable} ${ibmPlexSansArabic.variable} ${ibmPlexMono.variable}`}>
+      <body
+        className={`${ibmPlexSans.variable} ${ibmPlexSansArabic.variable} ${ibmPlexMono.variable}`}
+      >
         <script dangerouslySetInnerHTML={{ __html: initializePreferences }} />
         <ThemeProvider>
           <SiteHeader />

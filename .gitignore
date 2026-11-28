@@ -9,3 +9,6 @@ coverage
 *.tsbuildinfo
 .next-dev-backup-20261025/
 .next-dev-stale-20261025/
+*.log
+.DS_Store
+Thumbs.db

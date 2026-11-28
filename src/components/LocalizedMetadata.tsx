@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useLayoutEffect } from 'react';
-import { useSitePreferences } from '@/components/ThemeProvider';
-import { getLocalizedText } from '@/lib/localization';
+import { useLayoutEffect } from "react";
+import { useSitePreferences } from "@/components/ThemeProvider";
+import { getLocalizedText } from "@/lib/localization";
 
 type LocalizedMetadataProps = {
   title_ar: string;
@@ -16,11 +16,11 @@ type LocalizedMetadataProps = {
   imageUrl?: string;
 };
 
-function setMeta(attribute: 'name' | 'property', key: string, content: string) {
+function setMeta(attribute: "name" | "property", key: string, content: string) {
   let element = document.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
 
   if (!element) {
-    element = document.createElement('meta');
+    element = document.createElement("meta");
     element.setAttribute(attribute, key);
     document.head.append(element);
   }
@@ -30,17 +30,18 @@ function setMeta(attribute: 'name' | 'property', key: string, content: string) {
 
 export function LocalizedMetadata(props: LocalizedMetadataProps) {
   const { lang } = useSitePreferences();
-  const title = getLocalizedText(props, 'title', lang).value;
-  const rawDescription = getLocalizedText(props, 'description', lang).value.trim().replace(/\s+/g, ' ');
-  const description = rawDescription.length > 200
-    ? `${rawDescription.slice(0, 197).trimEnd()}…`
-    : rawDescription;
+  const title = getLocalizedText(props, "title", lang).value;
+  const rawDescription = getLocalizedText(props, "description", lang)
+    .value.trim()
+    .replace(/\s+/g, " ");
+  const description =
+    rawDescription.length > 200 ? `${rawDescription.slice(0, 197).trimEnd()}…` : rawDescription;
   const siteName = getLocalizedText(
     {
-      siteName_ar: props.siteName_ar ?? 'معرض رواء',
-      siteName_en: props.siteName_en ?? 'Rewaa Exhibition',
+      siteName_ar: props.siteName_ar ?? "معرض رواء",
+      siteName_en: props.siteName_en ?? "Rewaa Exhibition",
     },
-    'siteName',
+    "siteName",
     lang,
   ).value;
   const imageAlt = getLocalizedText(
@@ -48,7 +49,7 @@ export function LocalizedMetadata(props: LocalizedMetadataProps) {
       imageAlt_ar: props.imageAlt_ar ?? title,
       imageAlt_en: props.imageAlt_en ?? title,
     },
-    'imageAlt',
+    "imageAlt",
     lang,
   ).value;
 
@@ -56,22 +57,22 @@ export function LocalizedMetadata(props: LocalizedMetadataProps) {
     const applyLocalizedMetadata = () => {
       if (document.title !== title) document.title = title;
       document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
-      setMeta('name', 'description', description);
-      setMeta('property', 'og:title', title);
-      setMeta('property', 'og:description', description);
-      setMeta('property', 'og:site_name', siteName);
-      setMeta('property', 'og:locale', lang === 'ar' ? 'ar_SA' : 'en_US');
-      setMeta('property', 'og:locale:alternate', lang === 'ar' ? 'en_US' : 'ar_SA');
-      setMeta('property', 'og:image:alt', imageAlt);
-      setMeta('name', 'twitter:title', title);
-      setMeta('name', 'twitter:description', description);
-      setMeta('name', 'twitter:image:alt', imageAlt);
+      setMeta("name", "description", description);
+      setMeta("property", "og:title", title);
+      setMeta("property", "og:description", description);
+      setMeta("property", "og:site_name", siteName);
+      setMeta("property", "og:locale", lang === "ar" ? "ar_SA" : "en_US");
+      setMeta("property", "og:locale:alternate", lang === "ar" ? "en_US" : "ar_SA");
+      setMeta("property", "og:image:alt", imageAlt);
+      setMeta("name", "twitter:title", title);
+      setMeta("name", "twitter:description", description);
+      setMeta("name", "twitter:image:alt", imageAlt);
       if (props.imageUrl) {
         const imageUrl = new URL(props.imageUrl, window.location.origin).toString();
-        setMeta('property', 'og:image', imageUrl);
-        setMeta('name', 'twitter:image', imageUrl);
+        setMeta("property", "og:image", imageUrl);
+        setMeta("name", "twitter:image", imageUrl);
       }
     };
 

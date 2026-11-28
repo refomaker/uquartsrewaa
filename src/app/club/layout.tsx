@@ -1,8 +1,8 @@
-import type { Metadata } from 'next';
-import { shareMetadata } from '@/lib/site-metadata';
+import type { Metadata } from "next";
+import { shareMetadata } from "@/lib/site-metadata";
 
-const title = 'عن النادي';
-const description = 'نادي التصاميم والفنون بجامعة أم القرى.';
+const title = "عن النادي";
+const description = "نادي التصاميم والفنون بجامعة أم القرى.";
 
 export const metadata: Metadata = {
   title,

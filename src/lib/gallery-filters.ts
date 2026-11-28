@@ -1,6 +1,10 @@
-import type { Artwork, ExhibitionTrack } from './types';
+import type { Artwork, ExhibitionTrack } from "./types";
 
-export function filterArtworks(artworks: Artwork[], query: string, track: ExhibitionTrack | 'all'): Artwork[] {
+export function filterArtworks(
+  artworks: Artwork[],
+  query: string,
+  track: ExhibitionTrack | "all",
+): Artwork[] {
   const normalizedQuery = query.trim().toLocaleLowerCase();
 
   return artworks.filter((artwork) => {
@@ -14,9 +18,13 @@ export function filterArtworks(artworks: Artwork[], query: string, track: Exhibi
       ...artwork.keywords_ar,
       ...artwork.keywords_en,
       artwork.medium,
-    ].join(' ').toLocaleLowerCase();
+    ]
+      .join(" ")
+      .toLocaleLowerCase();
 
-    return (!normalizedQuery || searchableText.includes(normalizedQuery))
-      && (track === 'all' || artwork.track === track);
+    return (
+      (!normalizedQuery || searchableText.includes(normalizedQuery)) &&
+      (track === "all" || artwork.track === track)
+    );
   });
 }

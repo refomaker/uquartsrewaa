@@ -1,6 +1,6 @@
-import type { Language } from '@/components/ThemeProvider';
-import { getTrackName } from '@/lib/localization';
-import type { ExhibitionTrack } from '@/lib/types';
+import type { Language } from "@/components/ThemeProvider";
+import { getTrackName } from "@/lib/localization";
+import type { ExhibitionTrack } from "@/lib/types";
 
 export function TrackTag({
   track,
@@ -15,11 +15,9 @@ export function TrackTag({
     <span
       className={`track-tag track-tag--${track}`}
       lang={language}
-      dir={language === 'ar' ? 'rtl' : 'ltr'}
+      dir={language === "ar" ? "rtl" : "ltr"}
     >
-      <span className="track-tag-label">
-        {getTrackName(track, language)}
-      </span>
+      <span className="track-tag-label">{getTrackName(track, language)}</span>
     </span>
   );
 }

@@ -1,14 +1,14 @@
 type FooterContactLinksProps = {
-  lang?: 'ar' | 'en';
+  lang?: "ar" | "en";
 };
 
-export function FooterContactLinks({ lang = 'ar' }: FooterContactLinksProps) {
-  const ar = lang === 'ar';
+export function FooterContactLinks({ lang = "ar" }: FooterContactLinksProps) {
+  const ar = lang === "ar";
 
   return (
     <nav
       className="footer-contact-links"
-      aria-label={ar ? 'روابط التواصل مع النادي' : 'Club contact links'}
+      aria-label={ar ? "روابط التواصل مع النادي" : "Club contact links"}
     >
       <a
         href="https://x.com/uquarts"
@@ -16,10 +16,10 @@ export function FooterContactLinks({ lang = 'ar' }: FooterContactLinksProps) {
         rel="noopener noreferrer"
         aria-label={
           ar
-            ? 'حساب النادي الرسمي على إكس (يفتح في تبويب جديد)'
+            ? "حساب النادي الرسمي على إكس (يفتح في تبويب جديد)"
             : "Visit the club's official X account (opens in a new tab)"
         }
-        title={ar ? 'حساب النادي الرسمي على إكس' : "Club's official X account"}
+        title={ar ? "حساب النادي الرسمي على إكس" : "Club's official X account"}
       >
         <svg
           className="footer-contact-icon footer-contact-icon-x"
@@ -35,8 +35,8 @@ export function FooterContactLinks({ lang = 'ar' }: FooterContactLinksProps) {
 
       <a
         href="mailto:designart@uqu.edu.sa"
-        aria-label={ar ? 'مراسلة النادي عبر البريد الإلكتروني' : 'Email the club'}
-        title={ar ? 'البريد الإلكتروني' : 'Email'}
+        aria-label={ar ? "مراسلة النادي عبر البريد الإلكتروني" : "Email the club"}
+        title={ar ? "البريد الإلكتروني" : "Email"}
       >
         <svg
           className="footer-contact-icon"
@@ -57,10 +57,10 @@ export function FooterContactLinks({ lang = 'ar' }: FooterContactLinksProps) {
         rel="noopener noreferrer"
         aria-label={
           ar
-            ? 'حساب النادي على إنستغرام uquarts (يفتح في تبويب جديد)'
+            ? "حساب النادي على إنستغرام uquarts (يفتح في تبويب جديد)"
             : "Visit the club's Instagram account, uquarts (opens in a new tab)"
         }
-        title={ar ? 'إنستغرام uquarts' : 'Instagram uquarts'}
+        title={ar ? "إنستغرام uquarts" : "Instagram uquarts"}
       >
         <svg
           className="footer-contact-icon"
@@ -82,10 +82,10 @@ export function FooterContactLinks({ lang = 'ar' }: FooterContactLinksProps) {
         rel="noopener noreferrer"
         aria-label={
           ar
-            ? 'حساب النادي على تيك توك uqu.arts (يفتح في تبويب جديد)'
+            ? "حساب النادي على تيك توك uqu.arts (يفتح في تبويب جديد)"
             : "Visit the club's TikTok account, uqu.arts (opens in a new tab)"
         }
-        title={ar ? 'تيك توك uqu.arts' : 'TikTok uqu.arts'}
+        title={ar ? "تيك توك uqu.arts" : "TikTok uqu.arts"}
       >
         <svg
           className="footer-contact-icon footer-contact-icon-brand"
