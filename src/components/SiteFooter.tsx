@@ -11,6 +11,7 @@ export function SiteFooter() {
 
   return (
     <footer className={`footer footer-contact-row ${theme}`} lang={lang} dir="ltr">
+      <div className="footer-decoration-clip" aria-hidden="true" />
       <div className="footer-top-row">
         <Image
           src="/logos/university-horizontal-white.png"

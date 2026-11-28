@@ -6,6 +6,7 @@ import { useState } from 'react';
 import type { Artwork } from '@/lib/types';
 import { useSitePreferences } from '@/components/ThemeProvider';
 import { LocalizedMetadata } from '@/components/LocalizedMetadata';
+import { TrackTag } from '@/components/TrackTag';
 import { getLocalizedText } from '@/lib/localization';
 
 const mediumLabelsAr: Record<string, string> = {
@@ -43,6 +44,8 @@ export function ArtworkDetail({
   );
   const previousTitle = previous ? getLocalizedText(previous, 'title', lang) : null;
   const nextTitle = next ? getLocalizedText(next, 'title', lang) : null;
+  const previousArrowPointsRight = ar;
+  const nextArrowPointsRight = !ar;
   const titleAr = getLocalizedText(a, 'title', 'ar').value;
   const titleEn = getLocalizedText(a, 'title', 'en').value;
   const descriptionAr = getLocalizedText(a, 'description', 'ar').value;
@@ -97,7 +100,10 @@ export function ArtworkDetail({
           />
         </div>
         <div className="detail-info">
-          <span className="eyebrow" lang="en" dir="ltr">{a.id}</span>
+          <div className="detail-label-row">
+            <span className="eyebrow" lang="en" dir="ltr">{a.id}</span>
+            <TrackTag track={a.track} language={lang} />
+          </div>
           <h1 lang={title.language} dir={title.direction}>{title.value}</h1>
           {artist.value && (
             <p className="detail-artist">
@@ -142,12 +148,21 @@ export function ArtworkDetail({
               href={`/rewaa/art/${previous.id}`}
               aria-label={ar ? `العمل السابق: ${previousTitle?.value}` : `Previous artwork: ${previousTitle?.value}`}
             >
-              <span className="artwork-nav-label">{previousTitle?.language === 'ar' ? 'العمل السابق' : 'Previous artwork'}</span>
-              <strong lang={previousTitle?.language} dir={previousTitle?.direction}>
-                {previousTitle?.value}
-              </strong>
-              <span className="artwork-nav-id" lang="en" dir="ltr">{previous.id}</span>
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+              <div className="artwork-nav-copy">
+                <span className="artwork-nav-label">{previousTitle?.language === 'ar' ? 'العمل السابق' : 'Previous artwork'}</span>
+                <strong lang={previousTitle?.language} dir={previousTitle?.direction}>
+                  {previousTitle?.value}
+                </strong>
+                <span className="artwork-nav-id" lang="en" dir="ltr">{previous.id}</span>
+              </div>
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                aria-hidden="true"
+                style={{ transform: previousArrowPointsRight ? undefined : 'scaleX(-1)' }}
+              >
                 <path d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
             </Link>
@@ -158,12 +173,21 @@ export function ArtworkDetail({
               href={`/rewaa/art/${next.id}`}
               aria-label={ar ? `العمل التالي: ${nextTitle?.value}` : `Next artwork: ${nextTitle?.value}`}
             >
-              <span className="artwork-nav-label">{nextTitle?.language === 'ar' ? 'العمل التالي' : 'Next artwork'}</span>
-              <strong lang={nextTitle?.language} dir={nextTitle?.direction}>
-                {nextTitle?.value}
-              </strong>
-              <span className="artwork-nav-id" lang="en" dir="ltr">{next.id}</span>
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+              <div className="artwork-nav-copy">
+                <span className="artwork-nav-label">{nextTitle?.language === 'ar' ? 'العمل التالي' : 'Next artwork'}</span>
+                <strong lang={nextTitle?.language} dir={nextTitle?.direction}>
+                  {nextTitle?.value}
+                </strong>
+                <span className="artwork-nav-id" lang="en" dir="ltr">{next.id}</span>
+              </div>
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                aria-hidden="true"
+                style={{ transform: nextArrowPointsRight ? undefined : 'scaleX(-1)' }}
+              >
                 <path d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
             </Link>
@@ -184,7 +208,10 @@ export function ArtworkDetail({
                     height={x.image_height ?? 900}
                     sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
                   />
-                  <span className="art-id" lang="en" dir="ltr">{x.id}</span>
+                  <div className="art-image-overlays">
+                    <span className="art-id" lang="en" dir="ltr">{x.id}</span>
+                    <TrackTag track={x.track} language={lang} />
+                  </div>
                   <span className="art-arrow" aria-hidden="true"><svg
                     viewBox="0 0 24 24"
                     width="22"

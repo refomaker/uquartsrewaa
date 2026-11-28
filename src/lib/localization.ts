@@ -1,4 +1,24 @@
 import type { Language } from '@/components/ThemeProvider';
+import type { ExhibitionTrack } from '@/lib/types';
+
+const trackNames: Record<ExhibitionTrack, Record<Language, string>> = {
+  'nature-environment': {
+    ar: 'الطبيعة والبيئة',
+    en: 'Nature & Environment',
+  },
+  'nostalgia-memory': {
+    ar: 'الحنين والذاكرة',
+    en: 'Nostalgia & Memory',
+  },
+  heritage: {
+    ar: 'التراث',
+    en: 'Heritage',
+  },
+};
+
+export function getTrackName(track: ExhibitionTrack | undefined, language: Language) {
+  return track ? trackNames[track][language] : '';
+}
 
 type LocalizedText = {
   value: string;

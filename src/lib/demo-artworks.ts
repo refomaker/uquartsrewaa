@@ -229,6 +229,7 @@ export const demoArtworks: Artwork[] = [
     medium: '',
     year: null,
     dimensions: '50 × 60',
+    track: 'nature-environment',
     keywords_ar: [],
     keywords_en: [],
     status: 'published',
