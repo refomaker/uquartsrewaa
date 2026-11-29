@@ -2,6 +2,14 @@ import type { Artwork } from "./types";
 import { demoArtworks } from "./demo-artworks";
 import { supabaseServer } from "./supabase/server";
 
+const arabicTitleCollator = new Intl.Collator("ar", { sensitivity: "base" });
+
+export function orderArtworksByArabicTitle(artworks: Artwork[]): Artwork[] {
+  return [...artworks].sort((left, right) =>
+    arabicTitleCollator.compare(left.title_ar, right.title_ar),
+  );
+}
+
 export async function getPublishedArtworks(): Promise<Artwork[]> {
   const db = supabaseServer();
   if (!db) return demoArtworks;

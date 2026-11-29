@@ -53,9 +53,12 @@ export function ArtworkDetail({
   const artistAr = getLocalizedText(a, "artist", "ar").value;
   const artistEn = getLocalizedText(a, "artist", "en").value;
   const dimensions = a.dimensions?.trim().replace(/\s*(cm|سم)$/i, "");
-  const localizedDimensions = dimensions
-    ? `${ar ? dimensions.replace(/\d/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)]) : dimensions} ${ar ? "سم" : "cm"}`
+  const dimensionValue = dimensions
+    ? ar
+      ? dimensions.replace(/\d/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)])
+      : dimensions
     : "";
+  const dimensionUnit = ar ? "سم" : "cm";
 
   async function shareArtwork() {
     const shareData = { title: title.value, url: window.location.href };
@@ -138,11 +141,11 @@ export function ArtworkDetail({
                 <dd>{a.year}</dd>
               </div>
             )}
-            {localizedDimensions && (
+            {dimensionValue && (
               <div>
                 <dt>{ar ? "الأبعاد" : "Dimensions"}</dt>
-                <dd lang={ar ? "ar" : "en"} dir="ltr">
-                  {localizedDimensions}
+                <dd lang={ar ? "ar" : "en"} dir={ar ? "rtl" : "ltr"}>
+                  <bdi dir="ltr">{dimensionValue}</bdi> {dimensionUnit}
                 </dd>
               </div>
             )}

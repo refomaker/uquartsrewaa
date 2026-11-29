@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { getArtwork, getPublishedArtworks } from "./data";
+import { getArtwork, getPublishedArtworks, orderArtworksByArabicTitle } from "./data";
 import { demoArtworks } from "./demo-artworks";
 import { filterArtworks } from "./gallery-filters";
 import { exhibitionTracks } from "./types";
 
 describe("archive track filtering", () => {
   it("shows every portfolio artwork when all tracks are selected", () => {
-    expect(filterArtworks(demoArtworks, "", "all")).toHaveLength(13);
+    expect(filterArtworks(demoArtworks, "", "all")).toHaveLength(14);
   });
 
   it("keeps untracked records in All tracks while excluding them from named tracks", () => {
@@ -28,21 +28,53 @@ describe("archive track filtering", () => {
     expect(demoArtworks.find(({ id }) => id === "RWA-010")?.track).toBe("nature-environment");
   });
 
-  it("assigns RWA IDs in Arabic title order", () => {
-    expect(demoArtworks.map(({ id }) => id)).toEqual(
-      Array.from({ length: 13 }, (_, index) => `RWA-${String(index + 1).padStart(3, "0")}`),
-    );
+  it("keeps the gallery and detail navigation in Arabic title order", () => {
+    const displayOrder = orderArtworksByArabicTitle(demoArtworks);
+    const expectedIds = [
+      "RWA-001",
+      "RWA-002",
+      "RWA-003",
+      "RWA-004",
+      "RWA-005",
+      "RWA-014",
+      "RWA-006",
+      "RWA-007",
+      "RWA-008",
+      "RWA-009",
+      "RWA-010",
+      "RWA-011",
+      "RWA-012",
+      "RWA-013",
+    ];
+
+    expect(demoArtworks.map(({ id }) => id)).toEqual(expectedIds);
+    expect(displayOrder.map(({ id }) => id)).toEqual(expectedIds);
     expect(demoArtworks.map(({ title_ar }) => title_ar)).toEqual(
       [...demoArtworks.map(({ title_ar }) => title_ar)].sort(
         new Intl.Collator("ar", { sensitivity: "base" }).compare,
       ),
     );
+
+    const navigation = displayOrder.map((artwork, index) => ({
+      id: artwork.id,
+      previous: displayOrder[index - 1]?.id,
+      next: displayOrder[index + 1]?.id,
+    }));
+
+    expect(navigation.map(({ id }) => id)).toEqual(expectedIds);
+    expect(new Set(navigation.map(({ id }) => id)).size).toBe(14);
+    expect(navigation.find(({ id }) => id === "RWA-005")?.next).toBe("RWA-014");
+    expect(navigation.find(({ id }) => id === "RWA-014")).toMatchObject({
+      previous: "RWA-005",
+      next: "RWA-006",
+    });
+    expect(navigation.find(({ id }) => id === "RWA-006")?.previous).toBe("RWA-014");
   });
 
   it.each([
     ["nature-environment", 5],
     ["nostalgia-memory", 3],
-    ["heritage", 5],
+    ["heritage", 6],
   ] as const)("shows only artworks assigned to %s", (track, expectedCount) => {
     const results = filterArtworks(demoArtworks, "", track);
     expect(results).toHaveLength(expectedCount);
@@ -62,7 +94,7 @@ describe("archive track filtering", () => {
   it("keeps every portfolio image local and unique", () => {
     const imageUrls = demoArtworks.map((artwork) => artwork.image_url);
 
-    expect(new Set(imageUrls).size).toBe(13);
+    expect(new Set(imageUrls).size).toBe(14);
     expect(
       imageUrls.every((imageUrl) => imageUrl.startsWith("/artworks/rewaa-submitted-photos/")),
     ).toBe(true);
@@ -71,31 +103,37 @@ describe("archive track filtering", () => {
     ).toBe(true);
   });
 
-  it("preserves the supplied artist credits for both collections", () => {
+  it("preserves the supplied artist credits for all three artists", () => {
+    const originalCollection = demoArtworks.filter((artwork) => Number(artwork.id.slice(-3)) <= 11);
+
     expect(
-      demoArtworks
-        .slice(0, 11)
-        .every((artwork) => artwork.artist_ar === "عبدالعزيز مبروك فيصل البركاتي"),
+      originalCollection.every((artwork) => artwork.artist_ar === "عبدالعزيز مبروك فيصل البركاتي"),
+    ).toBe(true);
+    expect(
+      originalCollection.every(
+        (artwork) => artwork.artist_en === "Abdulaziz Mabrouk Faisal Al-Barakati",
+      ),
     ).toBe(true);
     expect(
       demoArtworks
-        .slice(0, 11)
-        .every((artwork) => artwork.artist_en === "Abdulaziz Mabrouk Faisal Al-Barakati"),
-    ).toBe(true);
-    expect(
-      demoArtworks.slice(11).map(({ artist_ar, artist_en }) => [artist_ar, artist_en]),
+        .filter((artwork) => artwork.id === "RWA-012" || artwork.id === "RWA-013")
+        .map(({ artist_ar, artist_en }) => [artist_ar, artist_en]),
     ).toEqual([
-      ["ريماس السليماني", "Rimas Al-Sulaimani"],
-      ["ريماس السليماني", "Rimas Al-Sulaimani"],
+      ["ريماس محمد بن عبدالمجيد السليماني", "Rimas Mohammed bin Abdulmajeed Al-Sulaimani"],
+      ["ريماس محمد بن عبدالمجيد السليماني", "Rimas Mohammed bin Abdulmajeed Al-Sulaimani"],
     ]);
+    expect(demoArtworks.find(({ id }) => id === "RWA-014")).toMatchObject({
+      artist_ar: "أكرم عبدالسلام أمين الله منديلي",
+      artist_en: "Akram Abdulsalam Amin Allah Mandili",
+    });
     expect(demoArtworks.every((artwork) => artwork.title_en && artwork.description_en)).toBe(true);
   });
 
   it("keeps each artwork available through the archive and detail lookup", async () => {
     const published = await getPublishedArtworks();
 
-    expect(published).toHaveLength(13);
-    expect(new Set(published.map((artwork) => artwork.id)).size).toBe(13);
+    expect(published).toHaveLength(14);
+    expect(new Set(published.map((artwork) => artwork.id)).size).toBe(14);
 
     for (const artwork of demoArtworks) {
       const detail = await getArtwork(artwork.id);

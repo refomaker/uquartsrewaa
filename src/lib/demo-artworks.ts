@@ -2,8 +2,10 @@ import type { Artwork } from "./types";
 
 const artistAr = "عبدالعزيز مبروك فيصل البركاتي";
 const artistEn = "Abdulaziz Mabrouk Faisal Al-Barakati";
-const newArtistAr = "ريماس السليماني";
-const newArtistEn = "Rimas Al-Sulaimani";
+const newArtistAr = "ريماس محمد بن عبدالمجيد السليماني";
+const newArtistEn = "Rimas Mohammed bin Abdulmajeed Al-Sulaimani";
+const calligraphyArtistAr = "أكرم عبدالسلام أمين الله منديلي";
+const calligraphyArtistEn = "Akram Abdulsalam Amin Allah Mandili";
 const recordDate = "2026-11-28T00:00:00Z";
 
 // Local artwork records transcribed from the artist portfolio PDF.
@@ -121,6 +123,31 @@ export const demoArtworks: Artwork[] = [
     year: null,
     dimensions: "50 × 60",
     track: "nostalgia-memory",
+    keywords_ar: [],
+    keywords_en: [],
+    status: "published",
+    created_at: recordDate,
+    updated_at: recordDate,
+  },
+  {
+    id: "RWA-014",
+    title_ar: "حروف خزامية",
+    title_en: "Lavender Letters",
+    artist_ar: calligraphyArtistAr,
+    artist_en: calligraphyArtistEn,
+    description_ar:
+      "لوحة تحتفي بجمال الحرف العربي وتناغمه مع اللون الخزامي، الذي بات يعبّر عن رقي الثقافة السعودية وربيع أرضها. تتداخل الحروف بين هدوء البنفسج ونقاء الأبيض، لتعكس روحًا تجمع بين الأصالة والهدوء البصري.",
+    description_en:
+      "A painting celebrating the beauty of Arabic calligraphy and its harmony with lavender, a color that has come to express the refinement of Saudi culture and the springtime of its land. The letters intertwine between the calm of violet and the purity of white, reflecting a spirit that brings together authenticity and visual serenity.",
+    image_url: "/artworks/rewaa-submitted-photos/rwa-014.jpg",
+    image_width: 952,
+    image_height: 1235,
+    thumbnail_url: null,
+    category: "Painting",
+    medium: "",
+    year: null,
+    dimensions: "~70 × 50 cm",
+    track: "heritage",
     keywords_ar: [],
     keywords_en: [],
     status: "published",

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { ArtworkDetail } from "@/components/ArtworkDetail";
-import { getArtwork, getPublishedArtworks } from "@/lib/data";
+import { getArtwork, getPublishedArtworks, orderArtworksByArabicTitle } from "@/lib/data";
 import { getLocalizedText } from "@/lib/localization";
 import { shareMetadata } from "@/lib/site-metadata";
 
@@ -43,9 +43,7 @@ export default async function ArtworkPage({ params }: { params: Promise<{ id: st
     notFound();
   }
 
-  const orderedArtworks = (await getPublishedArtworks()).sort((left, right) =>
-    left.title_ar.localeCompare(right.title_ar, "ar"),
-  );
+  const orderedArtworks = orderArtworksByArabicTitle(await getPublishedArtworks());
   const artworkIndex = orderedArtworks.findIndex((item) => item.id === artwork.id);
   const previous = artworkIndex > 0 ? orderedArtworks[artworkIndex - 1] : undefined;
   const next =
